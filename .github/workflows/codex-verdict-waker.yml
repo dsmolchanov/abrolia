@@ -45,7 +45,10 @@ jobs:
   # and the waker are two halves of one protocol (the gate's short window is
   # only safe because this waker re-enters it), reviewed and tagged together.
   # To move the pin, read the host diff first, then change this line: the bump
-  # is the review.
+  # is the review. This file names NO revision in prose, deliberately — the
+  # gate stub is the single place the pinned revision is spelled out, and the
+  # contract refuses any revision SHA in either stub that is not the pinned
+  # one, so a bump can no longer leave stale prose behind in one of them.
   wake:
     # The guard is duplicated from the reusable workflow ON PURPOSE, because it
     # has a second job here that the callee's copy cannot do: only a run that
@@ -69,7 +72,9 @@ jobs:
       # pull request. Exactly one is ever set.
       group: codex-verdict-waker-${{ github.event.issue.number || github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: dsmolchanov/codex-review-gate/.github/workflows/codex-verdict-waker.yml@d49bbf81eca6986f40cf1b05cb7951b7f0034924
+    uses: dsmolchanov/codex-review-gate/.github/workflows/codex-verdict-waker.yml@eeb2c1e9580b068c3cb0ba01a6b4181bedc10787
+    with:
+      runs-on: '["ubuntu-latest"]'  # as the gate stub beside this file
     permissions:
       # A called workflow's permissions cannot exceed its caller's, so the
       # re-run scope has to be granted here. Nothing else: the waker decides
